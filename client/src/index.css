@@ -1,0 +1,17 @@
+@font-face { font-family: Poppins; src: url(/brand/poppins-400.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: Poppins; src: url(/brand/poppins-600.ttf); font-weight: 600; font-display: swap; }
+@font-face { font-family: Poppins; src: url(/brand/poppins-700.ttf); font-weight: 700; font-display: swap; }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand-navy text-white hover:bg-brand-ink; }
+  .btn-wa { @apply btn bg-wa text-white hover:brightness-95; }
+  .btn-ghost { @apply btn border border-slate-200 bg-white text-brand-ink hover:bg-slate-50; }
+  .input { @apply w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20; }
+  .card { @apply rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-100; }
+  .label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500; }
+}

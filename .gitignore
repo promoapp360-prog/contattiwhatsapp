@@ -1,0 +1,7 @@
+node_modules
+dist
+.env
+*.log
+# I contatti non vanno mai nel repository (è pubblico)
+*.xlsx
+*.csv
