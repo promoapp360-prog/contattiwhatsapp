@@ -36,7 +36,7 @@ async function start() {
     app.get("*", (_req, res) => res.sendFile(path.join(dir, "index.html")));
   } else {
     const { createServer } = await import("vite");
-    const vite = await createServer({ configFile: path.resolve("vite.config.ts"), server: { middlewareMode: true }, appType: "custom" });
+    const vite = await createServer({ configFile: path.resolve("vite.config.ts"), server: { middlewareMode: true, allowedHosts: true }, appType: "custom" });
     app.use(vite.middlewares);
     app.get("*", async (req, res, next) => {
       try {

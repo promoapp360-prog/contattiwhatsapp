@@ -5,5 +5,6 @@ import path from "node:path";
 export default defineConfig({
   plugins: [react()],
   root: path.resolve("client"),
+  server: { allowedHosts: true },
   build: { outDir: path.resolve("dist/public"), emptyOutDir: true },
 });
