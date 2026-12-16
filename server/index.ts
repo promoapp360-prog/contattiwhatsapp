@@ -3,7 +3,7 @@ import session from "express-session";
 import connectPg from "connect-pg-simple";
 import path from "node:path";
 import fs from "node:fs";
-import { pool } from "./db";
+import { pool, refreshDefaultSettings } from "./db";
 import { api } from "./routes";
 import { landing } from "./landing";
 import { ensureAdminPassword } from "./auth";
@@ -30,6 +30,7 @@ app.use(landing);
 
 async function start() {
   await ensureAdminPassword();
+  await refreshDefaultSettings();
   if (isProd) {
     const dir = path.resolve(path.dirname(new URL(import.meta.url).pathname), "public");
     app.use(express.static(dir, { maxAge: "7d", index: false }));
