@@ -50,7 +50,7 @@ function offer(s: Record<string, string>, hello: string, ctaHref: string, stopHr
   const points = s.landingPoints.split(/\r?\n/).map((p) => p.trim()).filter(Boolean);
   const cta = esc(s.landingCta).replace(/\bgratis\b/i, (m) => `<em>${m}</em>`);
   return `<div class="card">
-<img class="poppy" src="/brand/mascotte-fidelity.webp" alt="Poppy con la Fidelity Card">
+<img class="poppy" src="/brand/mascotte-5stelle.webp" alt="Poppy con la Fidelity Card">
 ${hello ? `<p class="sub" style="margin:0 0 4px;font-weight:600;color:#00B6C8">${esc(hello)}</p>` : ""}
 <h1>${esc(s.landingTitle)}</h1>
 <p class="sub">${esc(s.landingSubtitle)}</p>
