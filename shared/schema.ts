@@ -43,12 +43,23 @@ export type Contact = typeof contacts.$inferSelect;
 /** Impostazioni modificabili dal pannello (testi e link). */
 export const DEFAULT_SETTINGS = {
   message:
-    "Ciao {nome}! 🐾 Sono Fulvio di Dog's Planet.\n\nTi abbiamo riservato la nostra *Fidelity Card GRATUITA* 🎁: registrati in un minuto e inizia subito ad accumulare punti e vantaggi per il tuo amico a quattro zampe 🐶\n\n👉 {link}\n\nA presto da Dog's Planet! 💙",
+    "Ciao {nome}! 🐶 Qui Dog's Planet. Finalmente è online il sito ufficiale, con tantissime novità. Iscriviti subito ed attiva la Tua Fidelity Card: Ti basta un minuto!\n\n👉 {link}",
   registrationUrl: "https://dogsplanet.it/registrazione",
-  landingTitle: "La tua Fidelity Card Dog's Planet è gratis! 🎁",
-  landingSubtitle: "Registrati in un minuto sul sito di Dog's Planet: la tessera digitale è subito tua, senza costi e senza impegno.",
-  landingPoints: "Registrazione gratuita e veloce\nTessera digitale sempre con te sul telefono\nPunti e vantaggi riservati ai clienti\nPrenotazioni online in pochi secondi",
-  landingCta: "Registrati gratis e ricevi la tessera",
+  landingTitle: "Iscriviti a Dog's Planet, è gratis!",
+  landingSubtitle: "Registrati in un minuto e scopri tutte le novità che abbiamo pensato per Te.",
+  landingPoints: "Registrazione gratuita e veloce\nIl sito ufficiale di Dog's Planet, pieno di novità\nLa tua Fidelity Card si attiva subito\nPrenotazioni online in pochi secondi",
+  landingCta: "Iscriviti gratis",
   dailyLimit: "40",
 } as const;
+
+// Testi predefiniti delle versioni precedenti: lo seed li sostituisce solo se non sono stati modificati a mano.
+export const LEGACY_DEFAULTS: Partial<Record<keyof typeof DEFAULT_SETTINGS, string[]>> = {
+  message: [
+    "Ciao {nome}! 🐾 Sono Fulvio di Dog's Planet.\n\nTi abbiamo riservato la nostra *Fidelity Card GRATUITA* 🎁: registrati in un minuto e inizia subito ad accumulare punti e vantaggi per il tuo amico a quattro zampe 🐶\n\n👉 {link}\n\nA presto da Dog's Planet! 💙",
+  ],
+  landingTitle: ["La tua Fidelity Card Dog's Planet è gratis! 🎁"],
+  landingSubtitle: ["Registrati in un minuto sul sito di Dog's Planet: la tessera digitale è subito tua, senza costi e senza impegno."],
+  landingPoints: ["Registrazione gratuita e veloce\nTessera digitale sempre con te sul telefono\nPunti e vantaggi riservati ai clienti\nPrenotazioni online in pochi secondi"],
+  landingCta: ["Registrati gratis e ricevi la tessera"],
+};
 export type SettingKey = keyof typeof DEFAULT_SETTINGS;
