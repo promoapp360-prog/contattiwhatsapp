@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { getWaMode, isAndroid, setWaMode, waLink, type WaMode } from "../wa";
 import { api, STATI, STATO_COLOR, STATO_LABEL, fmtDate, fmtDateTime, type Contact, type Stato } from "../api";
 
 type Stats = { byStatus: Partial<Record<Stato, number>>; byType: { type: string; n: number }[]; sentToday: number; dailyLimit: number };
@@ -21,6 +22,8 @@ export default function Invia() {
   const [error, setError] = useState("");
   const [editing, setEditing] = useState<number | null>(null);
   const size = 50;
+  const [waMode, setWaModeState] = useState<WaMode>(getWaMode);
+  const android = isAndroid();
 
   useEffect(() => { const t = setTimeout(() => { setQDebounced(q); setPage(1); }, 300); return () => clearTimeout(t); }, [q]);
 
@@ -116,11 +119,20 @@ export default function Invia() {
               {next.details && <div className="mt-1 text-sm text-slate-500">{next.details}</div>}
               {next.notes && <div className="mt-1 text-xs text-amber-700">{next.notes}</div>}
               <div className="mt-3 flex flex-wrap gap-2">
-                <a href={next.waUrl} target="_blank" rel="noopener" onClick={() => markSent(next)} className="btn-wa px-5 py-3 text-base"><WaIcon /> Apri WhatsApp e invia</a>
+                <a {...waLink(next.waUrl, waMode)} onClick={() => markSent(next)} className="btn-wa px-5 py-3 text-base"><WaIcon /> Apri WhatsApp e invia</a>
                 <button className="btn-ghost" onClick={() => setSkipped((s) => [...s, next.id])}>Salta</button>
                 <button className="btn-ghost text-rose-600" onClick={() => update(next, { status: "escluso" })}>Escludi</button>
               </div>
               <p className="mt-2 text-xs text-slate-500">WhatsApp si apre con il messaggio già scritto: premi invio e torna qui per il prossimo.</p>
+              {android && (
+                <label className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                  Su questo telefono apri con:
+                  <select className="input !w-auto !py-1 text-xs" value={waMode} onChange={(e) => { const m = e.target.value as WaMode; setWaMode(m); setWaModeState(m); }}>
+                    <option value="business">WhatsApp Business</option>
+                    <option value="auto">Scelta di Android</option>
+                  </select>
+                </label>
+              )}
             </div>
             <pre className="whitespace-pre-wrap rounded-xl bg-[#e7ffdb] p-3 font-sans text-sm text-slate-800">{next.message}</pre>
           </div>
@@ -165,7 +177,7 @@ export default function Invia() {
               </div>
               <div className="flex shrink-0 gap-2">
                 {c.status !== "escluso" && (
-                  <a href={c.waUrl} target="_blank" rel="noopener" onClick={() => markSent(c)} className="btn-wa"><WaIcon /> {c.status === "da_inviare" ? "Invia" : "Reinvia"}</a>
+                  <a {...waLink(c.waUrl, waMode)} onClick={() => markSent(c)} className="btn-wa"><WaIcon /> {c.status === "da_inviare" ? "Invia" : "Reinvia"}</a>
                 )}
                 {c.status === "escluso" || c.status !== "da_inviare" ? (
                   <button className="btn-ghost" onClick={() => update(c, { status: "da_inviare" })}>Rimetti da inviare</button>
