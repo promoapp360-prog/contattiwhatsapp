@@ -163,6 +163,16 @@ api.patch("/contacts/:id", wrap(async (req, res) => {
   res.json((await decorate([c], req))[0]);
 }));
 
+/** Esclude in blocco i contatti di un tipo che sono ancora "da inviare". Non cancella nulla e non tocca chi ha già ricevuto il messaggio. */
+api.post("/contacts/exclude-type", wrap(async (req, res) => {
+  const { type } = z.object({ type: z.string().min(1).max(100) }).parse(req.body);
+  const rows = await db.update(contacts)
+    .set({ status: "escluso", excludedAt: new Date() })
+    .where(and(eq(contacts.type, type), eq(contacts.status, "da_inviare")))
+    .returning({ id: contacts.id });
+  res.json({ excluded: rows.length });
+}));
+
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 15 * 1024 * 1024 } });
 api.post("/import", upload.single("file"), wrap(async (req, res) => {
   if (!req.file) return res.status(400).json({ error: "Scegli un file .xlsx o .csv" });

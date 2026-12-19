@@ -63,6 +63,11 @@ export default function Invia() {
     try { await api(`/api/contacts/${c.id}`, { method: "PATCH", json: body }); refreshAll(); } catch (e: any) { setError(e.message); }
   };
 
+  const excludeType = async () => {
+    if (!type || !confirm(`Escludere i ${list.total} contatti "${type}" ancora da inviare?\n\nNon viene cancellato nessun dato e chi ha già ricevuto il messaggio non cambia. Questi contatti non verranno più proposti per l'invio.`)) return;
+    try { await api("/api/contacts/exclude-type", { method: "POST", json: { type } }); setSkipped([]); refreshAll(); } catch (e: any) { setError(e.message); }
+  };
+
   const total = stats ? Object.values(stats.byStatus).reduce((a, b) => a + (b || 0), 0) : 0;
   const overLimit = !!stats && stats.dailyLimit > 0 && stats.sentToday >= stats.dailyLimit;
   const pages = Math.max(1, Math.ceil(list.total / size));
@@ -97,6 +102,9 @@ export default function Invia() {
           <option value="">Tutti gli stati</option>
           {STATI.map((s) => <option key={s} value={s}>{STATO_LABEL[s]}</option>)}
         </select>
+        {type && status === "da_inviare" && list.total > 0 && (
+          <button className="btn-ghost text-rose-600 sm:col-span-3" onClick={excludeType}>Escludi tutti i {list.total} «{type}» ancora da inviare</button>
+        )}
       </div>
 
       {/* Invio rapido: un contatto alla volta */}
